@@ -1,0 +1,14 @@
+mlruns/
+mlartifacts/
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+artifacts/data/
+artifacts/reports/
+dags/
+tests/
+eval/
+.env
