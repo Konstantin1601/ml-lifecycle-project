@@ -37,7 +37,8 @@ def run_eval(model: Pipeline, rows: list[dict]) -> tuple[list[str], dict]:
 
 
 def main():
-    os.environ.setdefault("MLFLOW_TRACKING_URI", "file:./mlruns")
+    mlruns_dir = Path("mlruns").resolve()
+    os.environ["MLFLOW_TRACKING_URI"] = f"file://{mlruns_dir.as_posix()}"
     mlflow.set_experiment("routing_baseline_vs_candidate")
 
     df = pd.read_csv("artifacts/data/train.csv")

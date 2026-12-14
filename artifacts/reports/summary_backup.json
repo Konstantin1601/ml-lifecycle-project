@@ -1,0 +1,88 @@
+{
+  "best": "candidate",
+  "results": {
+    "baseline": {
+      "metrics": {
+        "accuracy": 0.8333,
+        "macro_f1": 0.8286,
+        "n": 12
+      },
+      "errors": [
+        {
+          "id": "e10",
+          "input": "После обновления пишет неверный пароль, хотя я его не менял",
+          "expected": "account",
+          "predicted": "technical",
+          "case_type": "edge"
+        },
+        {
+          "id": "e12",
+          "input": "Хочу перейти на другой тариф, сколько это будет стоить",
+          "expected": "billing",
+          "predicted": "other",
+          "case_type": "edge"
+        },
+        {
+          "id": "e13",
+          "input": "",
+          "expected": "invalid",
+          "predicted": "other",
+          "case_type": "invalid"
+        },
+        {
+          "id": "e14",
+          "input": "   ",
+          "expected": "invalid",
+          "predicted": "other",
+          "case_type": "invalid"
+        },
+        {
+          "id": "e15",
+          "input": "asdkjhaskjdhasd qweqwe",
+          "expected": "invalid",
+          "predicted": "other",
+          "case_type": "invalid"
+        }
+      ],
+      "report_path": "artifacts/reports/baseline_report.json"
+    },
+    "candidate": {
+      "metrics": {
+        "accuracy": 0.9167,
+        "macro_f1": 0.9143,
+        "n": 12
+      },
+      "errors": [
+        {
+          "id": "e10",
+          "input": "После обновления пишет неверный пароль, хотя я его не менял",
+          "expected": "account",
+          "predicted": "technical",
+          "case_type": "edge"
+        },
+        {
+          "id": "e13",
+          "input": "",
+          "expected": "invalid",
+          "predicted": "other",
+          "case_type": "invalid"
+        },
+        {
+          "id": "e14",
+          "input": "   ",
+          "expected": "invalid",
+          "predicted": "other",
+          "case_type": "invalid"
+        },
+        {
+          "id": "e15",
+          "input": "asdkjhaskjdhasd qweqwe",
+          "expected": "invalid",
+          "predicted": "other",
+          "case_type": "invalid"
+        }
+      ],
+      "report_path": "artifacts/reports/candidate_report.json"
+    }
+  }
+}
