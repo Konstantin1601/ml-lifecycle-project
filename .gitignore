@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+mlruns/
+mlartifacts/
+artifacts/model/
+.pytest_cache/
+*.log
+airflow_home/
+airflow.cfg
