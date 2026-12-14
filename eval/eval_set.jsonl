@@ -1,0 +1,15 @@
+{"id": "e01", "input": "Не могу оплатить подписку, карта отклоняется", "expected": "billing", "category": "normal", "case_type": "normal"}
+{"id": "e02", "input": "Списали деньги два раза за один месяц", "expected": "billing", "category": "normal", "case_type": "normal"}
+{"id": "e03", "input": "Приложение вылетает при открытии настроек", "expected": "technical", "category": "normal", "case_type": "normal"}
+{"id": "e04", "input": "Не работает синхронизация между устройствами", "expected": "technical", "category": "normal", "case_type": "normal"}
+{"id": "e05", "input": "Хочу сменить пароль от аккаунта", "expected": "account", "category": "normal", "case_type": "normal"}
+{"id": "e06", "input": "Как удалить свой профиль полностью", "expected": "account", "category": "normal", "case_type": "normal"}
+{"id": "e07", "input": "Спасибо, вопрос решён, можно закрывать", "expected": "other", "category": "normal", "case_type": "normal"}
+{"id": "e08", "input": "Подскажите график работы поддержки", "expected": "other", "category": "normal", "case_type": "normal"}
+{"id": "e09", "input": "С карты ушло два платежа, а подписка одна. Верните лишнее", "expected": "billing", "category": "edge", "case_type": "edge"}
+{"id": "e10", "input": "После обновления пишет неверный пароль, хотя я его не менял", "expected": "account", "category": "edge", "case_type": "edge"}
+{"id": "e11", "input": "Экран белый и ничего не грузится уже час", "expected": "technical", "category": "edge", "case_type": "edge"}
+{"id": "e12", "input": "Хочу перейти на другой тариф, сколько это будет стоить", "expected": "billing", "category": "edge", "case_type": "edge"}
+{"id": "e13", "input": "", "expected": "invalid", "category": "invalid", "case_type": "invalid"}
+{"id": "e14", "input": "   ", "expected": "invalid", "category": "invalid", "case_type": "invalid"}
+{"id": "e15", "input": "asdkjhaskjdhasd qweqwe", "expected": "invalid", "category": "invalid", "case_type": "invalid"}

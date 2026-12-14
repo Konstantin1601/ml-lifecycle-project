@@ -1,0 +1,100 @@
+{
+  "name": "candidate",
+  "metrics": {
+    "accuracy": 0.9167,
+    "macro_f1": 0.9143,
+    "n": 12
+  },
+  "errors": [
+    {
+      "id": "e10",
+      "input": "После обновления пишет неверный пароль, хотя я его не менял",
+      "expected": "account",
+      "predicted": "technical",
+      "case_type": "edge"
+    },
+    {
+      "id": "e13",
+      "input": "",
+      "expected": "invalid",
+      "predicted": "other",
+      "case_type": "invalid"
+    },
+    {
+      "id": "e14",
+      "input": "   ",
+      "expected": "invalid",
+      "predicted": "other",
+      "case_type": "invalid"
+    },
+    {
+      "id": "e15",
+      "input": "asdkjhaskjdhasd qweqwe",
+      "expected": "invalid",
+      "predicted": "other",
+      "case_type": "invalid"
+    }
+  ],
+  "predictions": [
+    [
+      "e01",
+      "billing"
+    ],
+    [
+      "e02",
+      "billing"
+    ],
+    [
+      "e03",
+      "technical"
+    ],
+    [
+      "e04",
+      "technical"
+    ],
+    [
+      "e05",
+      "account"
+    ],
+    [
+      "e06",
+      "account"
+    ],
+    [
+      "e07",
+      "other"
+    ],
+    [
+      "e08",
+      "other"
+    ],
+    [
+      "e09",
+      "billing"
+    ],
+    [
+      "e10",
+      "technical"
+    ],
+    [
+      "e11",
+      "technical"
+    ],
+    [
+      "e12",
+      "billing"
+    ],
+    [
+      "e13",
+      "other"
+    ],
+    [
+      "e14",
+      "other"
+    ],
+    [
+      "e15",
+      "other"
+    ]
+  ]
+}
