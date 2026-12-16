@@ -33,3 +33,26 @@ jobs:
 
       - name: Run tests
         run: pytest -v
+
+  airflow_dag_check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Airflow
+        run: |
+          pip install "apache-airflow==2.9.2" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.9.2/constraints-3.11.txt"
+
+      - name: Init Airflow and list DAGs
+        env:
+          AIRFLOW_HOME: ${{ github.workspace }}/airflow_home
+        run: |
+          airflow db init
+          mkdir -p $AIRFLOW_HOME/dags
+          cp dags/pipeline_dag.py $AIRFLOW_HOME/dags/
+          airflow dags list | grep routing_pipeline
