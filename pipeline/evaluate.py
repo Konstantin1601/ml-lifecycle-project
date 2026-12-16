@@ -1,15 +1,15 @@
 import json
 import os
-from pathlib import Path
-
 import mlflow
 import mlflow.sklearn
 import pandas as pd
+
+from pathlib import Path
+from mlflow.models import infer_signature
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
-
 from pipeline.metrics import compute_metrics, load_eval, summarize_errors
 
 
@@ -38,7 +38,7 @@ def run_eval(model: Pipeline, rows: list[dict]) -> tuple[list[str], dict]:
 
 def main():
     mlruns_dir = Path("mlruns").resolve()
-    os.environ["MLFLOW_TRACKING_URI"] = f"file://{mlruns_dir.as_posix()}"
+    os.environ["MLFLOW_TRACKING_URI"] = mlruns_dir.as_uri()
     mlflow.set_experiment("routing_baseline_vs_candidate")
 
     df = pd.read_csv("artifacts/data/train.csv")
@@ -71,6 +71,22 @@ def main():
             results[name] = {"metrics": metrics, "errors": errors, "report_path": str(report_path)}
 
     best_name = max(results, key=lambda k: (results[k]["metrics"]["accuracy"], results[k]["metrics"]["macro_f1"]))
+
+    best_model = (build_candidate() if best_name == "candidate" else build_baseline())
+    best_model.fit(df["text"], df["label"])
+
+    with mlflow.start_run(run_name=f"{best_name}_registered") as run:
+        signature = infer_signature(df["text"].tolist()[:5], best_model.predict(df["text"].tolist()[:5]).tolist())
+        mlflow.sklearn.log_model(
+            sk_model=best_model,
+            artifact_path="model",
+            registered_model_name="routing_model",
+            signature=signature,
+        )
+        mlflow.set_tag("selected_model", best_name)
+        mlflow.set_tag("eval_version", "eval_set_v1")
+        mlflow.log_metric("accuracy", results[best_name]["metrics"]["accuracy"])
+
     summary = {"best": best_name, "results": results}
     (reports_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))

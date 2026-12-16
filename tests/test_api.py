@@ -34,3 +34,13 @@ def test_predict_empty():
 def test_predict_missing_field():
     r = client.post("/predict", json={})
     assert r.status_code == 422
+
+def test_predict_long_input():
+    r = client.post("/predict", json={"text": "a" * 6000})
+    assert r.status_code == 422
+
+
+def test_predict_special_chars():
+    r = client.post("/predict", json={"text": "'; DROP TABLE users; --"})
+    assert r.status_code == 200
+    assert r.json()["label"] in {"billing", "technical", "account", "other"}

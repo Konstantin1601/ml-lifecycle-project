@@ -44,7 +44,7 @@
           "case_type": "invalid"
         }
       ],
-      "report_path": "artifacts/reports/baseline_report.json"
+      "report_path": "artifacts\\reports\\baseline_report.json"
     },
     "candidate": {
       "metrics": {
@@ -82,7 +82,7 @@
           "case_type": "invalid"
         }
       ],
-      "report_path": "artifacts/reports/candidate_report.json"
+      "report_path": "artifacts\\reports\\candidate_report.json"
     }
   }
 }
