@@ -72,8 +72,11 @@ GitHub Actions: `.github/workflows/ci.yml`.
 Запускает prepare, evaluate, validate, publish, pytest на каждый push в main.
 
 ## Airflow (WSL2 Ubuntu)
+
 На Windows нативно Airflow не работает (SQLite/POSIX ограничения).
 Инструкция для WSL2:
+
+```bash
 python3.11 -m venv ~/airflow_venv
 source ~/airflow_venv/bin/activate
 pip install "apache-airflow==2.9.2" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.9.2/constraints-3.11.txt"
@@ -83,6 +86,7 @@ airflow db init
 airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin
 cp "/mnt/c/Users/MSI/Desktop/Жизненный цикл ML моделей/Проект/dags/pipeline_dag.py" ~/airflow/dags/
 airflow dags test routing_pipeline 2024-01-01
+```
 
 Проверено: успешный запуск, заблокированный validate (accuracy 0.5), повторный успешный запуск.
 
